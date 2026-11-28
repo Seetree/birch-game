@@ -14,6 +14,7 @@
 *.csproj
 *.sln
 *.unityproj
+.vscode/
 
 # OS Generated
 .DS_Store
