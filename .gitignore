@@ -8,6 +8,9 @@
 [Uu]ser[Ss]ettings/
 [Mm]emoryCaptures/
 
+# Unity 6.7 generates this; opaque and machine-local, not committed
+game/ProjectSettings/PackageManager.policy
+
 # Visual Studio / VS Code / IDE
 .vs/
 .idea/

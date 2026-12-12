@@ -3,7 +3,7 @@
 A PC game built with Unity, featuring a cloud-connected leaderboard and a companion React web dashboard.
 
 ## Project Overview
-* **Engine:** Unity 6000.5.9f1
+* **Engine:** Unity 6000.7.0f1
 * **Language:** C#
 * **Platform:** PC (Windows)
 * **Frontend Dashboard:** React + Vite

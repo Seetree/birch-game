@@ -23,7 +23,7 @@ No user-visible features, so no release tag.
   choice in DESIGN.md, since it shapes every later phase.
 - Repo hygiene: untrack game/.vscode/ and game/game.slnx, add *.slnx to
   .gitignore, fix the README structure block (everything lives under game/),
-  pin the Unity version string to the actual 6000.5.9f1.
+  pin the Unity version string to the actual 6000.7.0f1.
 - Create game/Assets/Scripts/ and test scaffolding (EditMode and PlayMode test
   assemblies). com.unity.test-framework is already in the manifest.
 - Decide two deferred items explicitly (decided 2026-12-12): Unity YAML merge
