@@ -26,9 +26,10 @@ No user-visible features, so no release tag.
   pin the Unity version string to the actual 6000.5.9f1.
 - Create game/Assets/Scripts/ and test scaffolding (EditMode and PlayMode test
   assemblies). com.unity.test-framework is already in the manifest.
-- Decide two deferred items explicitly: Unity YAML merge strategy for
-  .gitattributes (UnityYAMLMerge is the standard route), and whether CI runs
-  Unity tests on GitHub Actions (expensive, deferring is fine, silence is not).
+- Decide two deferred items explicitly (decided 2026-12-12): Unity YAML merge
+  strategy and CI are both deferred. UnityYAMLMerge merge-driver rules go into
+  .gitattributes at the first scene conflict; no Unity test CI for now,
+  revisited with the Phase 4 build pipeline decision.
 - Add the VERSION file starting at 0.0.0.
 - Resolve existing issues: draft the #3 data-flow diagram, close or re-scope #4
   (the repo structure it describes already exists).
