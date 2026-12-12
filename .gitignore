@@ -13,7 +13,9 @@
 .idea/
 *.csproj
 *.sln
+*.slnx
 *.unityproj
+.vscode/
 
 # OS Generated
 .DS_Store

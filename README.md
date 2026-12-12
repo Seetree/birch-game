@@ -3,7 +3,7 @@
 A PC game built with Unity, featuring a cloud-connected leaderboard and a companion React web dashboard.
 
 ## Project Overview
-* **Engine:** Unity (2022 LTS / 6000)
+* **Engine:** Unity 6000.5.9f1
 * **Language:** C#
 * **Platform:** PC (Windows)
 * **Frontend Dashboard:** React + Vite
@@ -14,8 +14,13 @@ Players spawn into custom map layouts, navigate environments, and collect random
 
 ## Repository Structure
 ```text
-├── Assets/             # Unity game scripts, prefabs, and scenes
-├── Packages/           # Unity package dependencies
-├── ProjectSettings/    # Engine configuration
-├── DESIGN.md           # Game Design Document (GDD) & API specs
-└── README.md           # Project landing page
+├── game/                # Unity project (open this folder in the Editor)
+│   ├── Assets/          # Scenes, settings, input actions, scripts
+│   ├── Packages/        # Unity package dependencies
+│   └── ProjectSettings/ # Engine configuration
+├── AGENTS.md            # Working rules for humans and agents
+├── DESIGN.md            # Game Design Document (GDD) & API specs
+├── LICENSE
+├── README.md            # Project landing page
+└── ROADMAP.md           # Plan of record
+```
