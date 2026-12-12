@@ -6,7 +6,9 @@
         "UnityEditor.TestRunner",
         "Birch.Game"
     ],
-    "includePlatforms": [],
+    "includePlatforms": [
+        "Editor"
+    ],
     "excludePlatforms": [],
     "allowUnsafeCode": false,
     "overrideReferences": true,
