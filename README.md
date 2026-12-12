@@ -3,7 +3,7 @@
 A PC game built with Unity, featuring a cloud-connected leaderboard and a companion React web dashboard.
 
 ## Project Overview
-* **Engine:** Unity 6000.7.0f1
+* **Engine:** ![Unity Editor Version](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2FSeetree%2Fbirch-game%2Fmain%2Fgame%2FProjectSettings%2FProjectVersion.txt&search=m_EditorVersion%3A%20%28.%2A%29&replace=%241&label=Unity&color=blue)
 * **Language:** C#
 * **Platform:** PC (Windows)
 * **Frontend Dashboard:** React + Vite
