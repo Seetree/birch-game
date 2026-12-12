@@ -4,6 +4,7 @@
 * **Core Loop:** Player spawns into map and looks for hidden items
 * **Win Condition:** All items are found
 * **Loss Condition:** Time runs out
+* **Perspective:** 3D low-angle top-down view (owner decision, 2026-12-12)
 
 ## 2. Controls & Platform Target
 * **Target Platform:** PC (Windows)
