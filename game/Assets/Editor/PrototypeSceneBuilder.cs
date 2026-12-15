@@ -146,6 +146,13 @@ namespace Birch.Game.Editor
             counterRect.anchorMin = counterRect.anchorMax = counterRect.pivot = Vector2.up;
             counterRect.anchoredPosition = new Vector2(24f, -24f);
 
+            Text timer = CreateText(canvasGo.transform, "TimerText", 32);
+            timer.text = "1:00";
+            timer.alignment = TextAnchor.UpperCenter;
+            RectTransform timerRect = timer.rectTransform;
+            timerRect.anchorMin = timerRect.anchorMax = timerRect.pivot = new Vector2(0.5f, 1f);
+            timerRect.anchoredPosition = new Vector2(0f, -24f);
+
             Text result = CreateText(canvasGo.transform, "ResultText", 48);
             RectTransform resultRect = result.rectTransform;
             resultRect.anchorMin = resultRect.anchorMax = resultRect.pivot = new Vector2(0.5f, 0.5f);
@@ -153,6 +160,7 @@ namespace Birch.Game.Editor
 
             SetReference(run, "counterText", counter);
             SetReference(run, "resultText", result);
+            SetReference(run, "timerText", timer);
         }
 
         static Text CreateText(Transform parent, string name, int fontSize)

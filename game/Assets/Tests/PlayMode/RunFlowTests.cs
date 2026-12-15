@@ -4,6 +4,7 @@ namespace Birch.Game.Tests
     using NUnit.Framework;
     using UnityEngine;
     using UnityEngine.TestTools;
+    using UnityEngine.UI;
 
     public class RunFlowTests
     {
@@ -64,6 +65,26 @@ namespace Birch.Game.Tests
             Assert.IsTrue(run.Tracker.AllCollected);
 
             Cleanup(runGo, item.gameObject);
+            yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator CountdownTextTracksTheClock()
+        {
+            var runGo = new GameObject("Run");
+            var run = runGo.AddComponent<RunController>();
+            var textGo = new GameObject("TimerText");
+            var label = textGo.AddComponent<Text>();
+            run.TimerText = label;
+            yield return null;
+
+            run.StartRun(5f);
+            yield return new WaitForSeconds(1.1f);
+
+            Assert.Less(run.Timer.Remaining, 5f);
+            Assert.AreEqual(RunController.FormatClock(run.Timer.Remaining), label.text);
+
+            Cleanup(runGo, textGo);
             yield return null;
         }
 
