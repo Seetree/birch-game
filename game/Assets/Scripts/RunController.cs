@@ -13,6 +13,7 @@ namespace Birch.Game
         [SerializeField] float runDurationSeconds = 60f;
         [SerializeField] Text counterText;
         [SerializeField] Text resultText;
+        [SerializeField] Text timerText;
 
         RunTimer timer;
         PickupTracker tracker;
@@ -20,6 +21,16 @@ namespace Birch.Game
 
         /// <summary>The run's pickup count, available once Start has run.</summary>
         public PickupTracker Tracker => tracker;
+
+        /// <summary>The run clock, available once Start has run.</summary>
+        public RunTimer Timer => timer;
+
+        /// <summary>The countdown label, settable for runtime wiring and tests.</summary>
+        public Text TimerText
+        {
+            get => timerText;
+            set => timerText = value;
+        }
 
         /// <summary>True while a run is in progress.</summary>
         public bool IsRunning => running;
@@ -69,6 +80,18 @@ namespace Birch.Game
             {
                 timer.Tick(Time.deltaTime);
             }
+
+            if (timer != null && timerText != null)
+            {
+                timerText.text = FormatClock(timer.Remaining);
+            }
+        }
+
+        /// <summary>Formats remaining seconds as m:ss for the HUD, rounding up.</summary>
+        public static string FormatClock(float seconds)
+        {
+            int total = Mathf.CeilToInt(Mathf.Max(0f, seconds));
+            return (total / 60) + ":" + (total % 60).ToString("00");
         }
 
         void Win()
