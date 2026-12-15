@@ -23,6 +23,7 @@
     "completion_time_seconds": 0.0,
     "timestamp": "ISO-8601 string"
   }
+  ```
 
 ## 4. Out of scope
 * **Local multiplayer / co-op**
