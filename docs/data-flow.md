@@ -1,8 +1,8 @@
 # Data-Flow Diagram
 
 Client-side architecture map for PickUp (Project Birch), covering the game state
-machine, the leaderboard workflow, and the client-to-API data contract. Closes
-issue #3. `DESIGN.md` remains the source of truth for gameplay rules and the
+machine, the leaderboard workflow, and the client-to-API data contract.
+`DESIGN.md` remains the source of truth for gameplay rules and the
 payload shape; this document visualizes them.
 
 ## 1. GameManager State Machine
