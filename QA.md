@@ -15,8 +15,8 @@ flow, and a clean end state after either outcome.
 1. Press Play, then Enter at the menu; items scatter to random spots inside the
    walls, never overlapping each other or the spawn point. The player spawns
    centered and the HUD shows the pickup counter and a counting-down timer.
-2. Before pressing Enter, walk into an item; the counter stays at zero and the
-   item stays in place.
+2. Before pressing Enter, try to move; the player stays at the spawn point and
+   no item collects.
 3. Move with WASD or arrows; movement feels responsive and the camera follows
    at a fixed angled top-down pitch.
 4. Zoom with the mouse wheel in and out; the view clamps without snapping.

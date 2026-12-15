@@ -9,6 +9,8 @@
   a minimum spacing between items.
 * **Pickup gating:** items only register while a run is in progress; touching
   one in the menu or after an ending does nothing.
+* **Pre-run lock:** the player cannot move until a run starts; Enter begins
+  the run from the spawn point.
 * **Perspective:** 3D low-angle top-down view (owner decision, 2026-12-12)
 
 ## 2. Controls & Platform Target

@@ -15,6 +15,7 @@ namespace Birch.Game
 
         Rigidbody body;
         InputAction move;
+        RunController run;
 
         void Awake()
         {
@@ -35,6 +36,11 @@ namespace Birch.Game
             }
         }
 
+        void Start()
+        {
+            run = FindAnyObjectByType<RunController>();
+        }
+
         void Update()
         {
             if (move == null)
@@ -42,8 +48,25 @@ namespace Birch.Game
                 return;
             }
 
-            Vector2 input = move.ReadValue<Vector2>();
+            ApplyMovement(move.ReadValue<Vector2>());
+        }
+
+        /// <summary>
+        /// Applies a movement vector, but only while a run is in progress, so
+        /// the player stays put at the spawn point until the run starts.
+        /// </summary>
+        public void ApplyMovement(Vector2 input)
+        {
             Vector3 velocity = body.linearVelocity;
+
+            if (run == null || !run.IsRunning)
+            {
+                velocity.x = 0f;
+                velocity.z = 0f;
+                body.linearVelocity = velocity;
+                return;
+            }
+
             velocity.x = input.x * moveSpeed;
             velocity.z = input.y * moveSpeed;
             body.linearVelocity = velocity;
