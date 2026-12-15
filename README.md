@@ -17,8 +17,8 @@ Prerequisites: [Unity Hub](https://unity.com/download) with editor 6000.7.0f1
 1. Open the `game/` folder in Unity Hub. It is the Unity project root.
 2. In the Editor, open the Project window and double-click
    `Assets/Scenes/PrototypeScene.unity`.
-3. Press Play. The run starts immediately: collect every cube before the
-   countdown reaches zero.
+3. Press Play, then press Enter at the menu to start the run: collect every
+   cube before the countdown reaches zero.
 
 ### Controls
 
@@ -26,6 +26,8 @@ Prerequisites: [Unity Hub](https://unity.com/download) with editor 6000.7.0f1
 | --- | --- |
 | WASD or arrow keys | Move |
 | Mouse wheel | Zoom the camera |
+| Esc | Pause or resume the run |
+| Enter | Start a run, or restart after an ending |
 
 ## Running the tests
 

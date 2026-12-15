@@ -50,6 +50,11 @@ namespace Birch.Game
 
         void Start()
         {
+            SetupTracker();
+        }
+
+        void SetupTracker()
+        {
             int itemCount = FindObjectsByType<Collectible>(FindObjectsInactive.Exclude).Length;
             tracker = new PickupTracker(itemCount);
             tracker.Changed += (collected, total) =>
@@ -60,6 +65,17 @@ namespace Birch.Game
                 }
             };
             tracker.Completed += Win;
+        }
+
+        /// <summary>Re-enables every collectible and starts a fresh run in place.</summary>
+        public void Restart()
+        {
+            foreach (var item in FindObjectsByType<Collectible>(FindObjectsInactive.Include))
+            {
+                item.ResetForRestart();
+            }
+
+            SetupTracker();
             StartRun();
         }
 

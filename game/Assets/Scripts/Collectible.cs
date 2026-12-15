@@ -45,5 +45,12 @@ namespace Birch.Game
             run?.Tracker?.Collect();
             gameObject.SetActive(false);
         }
+
+        /// <summary>Restores this item for a restarted run.</summary>
+        public void ResetForRestart()
+        {
+            collected = false;
+            gameObject.SetActive(true);
+        }
     }
 }
