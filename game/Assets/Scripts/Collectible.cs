@@ -22,7 +22,7 @@ namespace Birch.Game
 
         void Start()
         {
-            run = FindFirstObjectByType<RunController>();
+            run = FindAnyObjectByType<RunController>();
         }
 
         void OnTriggerEnter(Collider other)

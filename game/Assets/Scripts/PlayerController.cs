@@ -43,10 +43,10 @@ namespace Birch.Game
             }
 
             Vector2 input = move.ReadValue<Vector2>();
-            Vector3 velocity = body.velocity;
+            Vector3 velocity = body.linearVelocity;
             velocity.x = input.x * moveSpeed;
             velocity.z = input.y * moveSpeed;
-            body.velocity = velocity;
+            body.linearVelocity = velocity;
         }
     }
 }

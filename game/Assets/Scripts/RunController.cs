@@ -32,7 +32,7 @@ namespace Birch.Game
 
         void Start()
         {
-            int itemCount = FindObjectsByType<Collectible>(FindObjectsInactive.Exclude, FindObjectsSortMode.None).Length;
+            int itemCount = FindObjectsByType<Collectible>(FindObjectsInactive.Exclude).Length;
             tracker = new PickupTracker(itemCount);
             tracker.Changed += (collected, total) =>
             {

@@ -21,6 +21,11 @@ namespace Birch.Game.Editor
         const float WallHeight = 2f;
         const float WallThickness = 0.5f;
         const float ItemSize = 0.6f;
+        const float PitchDegrees = 55f;
+        const float CameraDistance = 34f;
+        const float MinCameraDistance = 10f;
+        const float MaxCameraDistance = 60f;
+        const float ZoomSpeed = 3f;
 
         [MenuItem("Birch/Build Prototype Scene")]
         public static void Build()
@@ -28,10 +33,11 @@ namespace Birch.Game.Editor
             var scene = EditorSceneManager.NewScene(NewSceneSetup.DefaultGameObjects, NewSceneMode.Single);
 
             BuildFloor();
-            BuildPlayer();
+            Transform player = BuildPlayer();
             RunController run = BuildRunController();
             BuildCollectibles();
             BuildHud(run);
+            BuildCamera(player);
 
             EditorSceneManager.SaveScene(scene, ScenePath);
             Debug.Log("Prototype scene saved to " + ScenePath);
@@ -58,7 +64,7 @@ namespace Birch.Game.Editor
             wall.transform.localScale = size;
         }
 
-        static void BuildPlayer()
+        static Transform BuildPlayer()
         {
             var player = GameObject.CreatePrimitive(PrimitiveType.Capsule);
             player.name = "Player";
@@ -71,6 +77,27 @@ namespace Birch.Game.Editor
             var controller = player.AddComponent<PlayerController>();
             SetReference(controller, "actions", AssetDatabase.LoadAssetAtPath<InputActionAsset>("Assets/InputSystem_Actions.inputactions"));
             SetFloat(controller, "moveSpeed", 6f);
+
+            return player.transform;
+        }
+
+        static void BuildCamera(Transform target)
+        {
+            var cameraGo = GameObject.Find("Main Camera");
+            if (cameraGo == null)
+            {
+                cameraGo = new GameObject("Main Camera");
+                cameraGo.AddComponent<Camera>();
+            }
+
+            var controller = cameraGo.AddComponent<CameraController>();
+            SetReference(controller, "actions", AssetDatabase.LoadAssetAtPath<InputActionAsset>("Assets/InputSystem_Actions.inputactions"));
+            SetReference(controller, "target", target);
+            SetFloat(controller, "pitchDegrees", PitchDegrees);
+            SetFloat(controller, "distance", CameraDistance);
+            SetFloat(controller, "minDistance", MinCameraDistance);
+            SetFloat(controller, "maxDistance", MaxCameraDistance);
+            SetFloat(controller, "zoomSpeed", ZoomSpeed);
         }
 
         static RunController BuildRunController()
