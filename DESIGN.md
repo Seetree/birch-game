@@ -25,7 +25,8 @@
   }
   ```
 
-## 4. Out of scope
+## 4. Not planned at this time
+Not planned at this time, but possible to revisit later as experimental features:
 * **Local multiplayer / co-op**
 * **Mobile touch controls**
 * **Character customization**
