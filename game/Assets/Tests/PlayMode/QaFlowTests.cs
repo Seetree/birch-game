@@ -24,6 +24,7 @@ namespace Birch.Game.Tests
             var timer = timerGo.AddComponent<Text>();
             run.CounterText = counter;
             run.TimerText = timer;
+            run.StartRun();
             var first = CreateItem("First");
             var second = CreateItem("Second");
             yield return null;
@@ -76,6 +77,7 @@ namespace Birch.Game.Tests
         {
             var runGo = new GameObject("Run");
             var run = runGo.AddComponent<RunController>();
+            run.StartRun();
             var first = CreateItem("First");
             var second = CreateItem("Second");
             yield return null;

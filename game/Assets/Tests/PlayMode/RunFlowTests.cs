@@ -15,6 +15,7 @@ namespace Birch.Game.Tests
             var run = runGo.AddComponent<RunController>();
             var first = CreateItem("First");
             var second = CreateItem("Second");
+            run.StartRun();
             yield return null;
 
             bool won = false;

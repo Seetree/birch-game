@@ -37,6 +37,7 @@ namespace Birch.Game.Editor
             RunController run = BuildRunController();
             BuildCollectibles();
             BuildHud(run);
+            BuildGameManager(run);
             BuildCamera(player);
 
             EditorSceneManager.SaveScene(scene, ScenePath);
@@ -161,6 +162,33 @@ namespace Birch.Game.Editor
             SetReference(run, "counterText", counter);
             SetReference(run, "resultText", result);
             SetReference(run, "timerText", timer);
+        }
+
+        static void BuildGameManager(RunController run)
+        {
+            var go = new GameObject("GameManager");
+            var manager = go.AddComponent<GameManager>();
+            SetReference(manager, "actions", AssetDatabase.LoadAssetAtPath<InputActionAsset>("Assets/InputSystem_Actions.inputactions"));
+
+            var hud = GameObject.Find("HUD").transform;
+            BuildOverlay(hud, "MenuPanel", "PickUp\n\nPress Enter to start", Vector2.zero);
+            BuildOverlay(hud, "PausePanel", "Paused\n\nPress Esc to resume", Vector2.zero);
+            BuildOverlay(hud, "EndPanel", "Press Enter to restart", new Vector2(0f, -140f));
+
+            SetReference(manager, "menuPanel", GameObject.Find("MenuPanel"));
+            SetReference(manager, "pausePanel", GameObject.Find("PausePanel"));
+            SetReference(manager, "endPanel", GameObject.Find("EndPanel"));
+        }
+
+        static void BuildOverlay(Transform parent, string name, string text, Vector2 anchoredPosition)
+        {
+            var label = CreateText(parent, name, 40);
+            label.text = text;
+            label.alignment = TextAnchor.MiddleCenter;
+            RectTransform rect = label.rectTransform;
+            rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0.5f, 0.5f);
+            rect.anchoredPosition = anchoredPosition;
+            rect.sizeDelta = new Vector2(1200f, 300f);
         }
 
         static Text CreateText(Transform parent, string name, int fontSize)

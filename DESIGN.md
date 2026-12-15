@@ -25,7 +25,17 @@
   }
   ```
 
-## 4. Not planned at this time
+## 4. Game States
+* **States:** Menu, Playing, Paused, Won, Lost. A central GameManager owns all
+  transitions; illegal moves (pausing from the menu, losing after a win) are
+  ignored.
+* **Menu:** shown on launch; Enter starts a run.
+* **Playing:** the run ticks; Esc pauses.
+* **Paused:** time freezes; Esc resumes.
+* **Won / Lost:** ending screens; Enter restarts in place with items
+  re-enabled and the timer reset.
+
+## 5. Not planned at this time
 Not planned at this time, but possible to revisit later as experimental features:
 * **Local multiplayer / co-op**
 * **Mobile touch controls**
