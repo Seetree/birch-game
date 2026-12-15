@@ -87,8 +87,9 @@ Goal: a shippable Windows build, coordinated with the dashboard launch.
 
 Target release: v1.0.0, first public release.
 
-## Out of scope
+## Not planned at this time
 
 Carried from DESIGN.md: local multiplayer and co-op, mobile touch controls,
-character customization. This project is a learning vehicle first; AAA-scope
-features are explicitly not the goal.
+and character customization are not planned at this time, but possible to
+revisit later as experimental features. This project is a learning vehicle
+first; AAA-scope features are explicitly not the goal.
