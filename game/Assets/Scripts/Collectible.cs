@@ -33,10 +33,10 @@ namespace Birch.Game
             }
         }
 
-        /// <summary>Records the pickup. Repeat calls are ignored.</summary>
+        /// <summary>Records the pickup. Ignored outside a live run or on repeat calls.</summary>
         public void Collect()
         {
-            if (collected)
+            if (collected || run == null || !run.IsRunning)
             {
                 return;
             }

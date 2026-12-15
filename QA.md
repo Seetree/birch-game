@@ -15,15 +15,17 @@ flow, and a clean end state after either outcome.
 1. Press Play, then Enter at the menu; items scatter to random spots inside the
    walls, never overlapping each other or the spawn point. The player spawns
    centered and the HUD shows the pickup counter and a counting-down timer.
-2. Move with WASD or arrows; movement feels responsive and the camera follows
+2. Before pressing Enter, walk into an item; the counter stays at zero and the
+   item stays in place.
+3. Move with WASD or arrows; movement feels responsive and the camera follows
    at a fixed angled top-down pitch.
-3. Zoom with the mouse wheel in and out; the view clamps without snapping.
-4. Collect every cube; the counter reaches full and the win message appears.
-5. Start a new run and let the timer expire; the loss message appears and the
+4. Zoom with the mouse wheel in and out; the view clamps without snapping.
+5. Collect every cube; the counter reaches full and the win message appears.
+6. Start a new run and let the timer expire; the loss message appears and the
    run stops cleanly.
-6. Press Enter to restart; items scatter to fresh positions and the timer
+7. Press Enter to restart; items scatter to fresh positions and the timer
    resets.
-7. Quit the play session; nothing errors on exit.
+8. Quit the play session; nothing errors on exit.
 
 ## Notes
 

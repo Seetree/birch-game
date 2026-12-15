@@ -171,9 +171,9 @@ namespace Birch.Game.Editor
             SetReference(manager, "actions", AssetDatabase.LoadAssetAtPath<InputActionAsset>("Assets/InputSystem_Actions.inputactions"));
 
             var hud = GameObject.Find("HUD").transform;
-            BuildOverlay(hud, "MenuPanel", "PickUp\n\nPress Enter to start", Vector2.zero);
-            BuildOverlay(hud, "PausePanel", "Paused\n\nPress Esc to resume", Vector2.zero);
-            BuildOverlay(hud, "EndPanel", "Press Enter to restart", new Vector2(0f, -140f));
+            BuildOverlay(hud, "MenuPanel", "PickUp\n\nPress Enter to start", Vector2.zero, true);
+            BuildOverlay(hud, "PausePanel", "Paused\n\nPress Esc to resume", Vector2.zero, false);
+            BuildOverlay(hud, "EndPanel", "Press Enter to restart", new Vector2(0f, -140f), false);
 
             SetReference(manager, "menuPanel", GameObject.Find("MenuPanel"));
             SetReference(manager, "pausePanel", GameObject.Find("PausePanel"));
@@ -184,11 +184,12 @@ namespace Birch.Game.Editor
             SetReference(manager, "placer", placerGo.GetComponent<ItemPlacer>());
         }
 
-        static void BuildOverlay(Transform parent, string name, string text, Vector2 anchoredPosition)
+        static void BuildOverlay(Transform parent, string name, string text, Vector2 anchoredPosition, bool activeInitially)
         {
             var label = CreateText(parent, name, 40);
             label.text = text;
             label.alignment = TextAnchor.MiddleCenter;
+            label.gameObject.SetActive(activeInitially);
             RectTransform rect = label.rectTransform;
             rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0.5f, 0.5f);
             rect.anchoredPosition = anchoredPosition;

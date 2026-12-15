@@ -65,6 +65,11 @@ namespace Birch.Game
                 }
             };
             tracker.Completed += Win;
+
+            if (counterText != null)
+            {
+                counterText.text = "0/" + itemCount;
+            }
         }
 
         /// <summary>Re-enables every collectible and starts a fresh run in place.</summary>

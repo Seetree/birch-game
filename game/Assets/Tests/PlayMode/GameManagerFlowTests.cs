@@ -57,6 +57,23 @@ namespace Birch.Game.Tests
         }
 
         [UnityTest]
+        public IEnumerator MenuIgnoresCollections()
+        {
+            var rig = BuildRig();
+            yield return null;
+
+            rig.Items[0].Collect();
+            yield return null;
+
+            Assert.IsFalse(rig.Items[0].Collected, "menu items must not be collectible");
+            Assert.IsTrue(rig.Items[0].gameObject.activeSelf, "menu items must stay in the scene");
+            Assert.AreEqual(GameState.Menu, rig.Manager.State, "menu collections must not end the run");
+
+            rig.Cleanup();
+            yield return null;
+        }
+
+        [UnityTest]
         public IEnumerator PauseFreezesTimeAndResumeRestoresIt()
         {
             var rig = BuildRig();

@@ -7,6 +7,8 @@
 * **Item placement:** collectibles scatter to random spots inside the arena on
   each run start and restart, keeping a clear zone around the spawn point and
   a minimum spacing between items.
+* **Pickup gating:** items only register while a run is in progress; touching
+  one in the menu or after an ending does nothing.
 * **Perspective:** 3D low-angle top-down view (owner decision, 2026-12-12)
 
 ## 2. Controls & Platform Target
