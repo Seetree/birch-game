@@ -178,6 +178,10 @@ namespace Birch.Game.Editor
             SetReference(manager, "menuPanel", GameObject.Find("MenuPanel"));
             SetReference(manager, "pausePanel", GameObject.Find("PausePanel"));
             SetReference(manager, "endPanel", GameObject.Find("EndPanel"));
+
+            var placerGo = new GameObject("ItemPlacer");
+            placerGo.AddComponent<ItemPlacer>();
+            SetReference(manager, "placer", placerGo.GetComponent<ItemPlacer>());
         }
 
         static void BuildOverlay(Transform parent, string name, string text, Vector2 anchoredPosition)
