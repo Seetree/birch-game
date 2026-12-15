@@ -32,6 +32,13 @@ namespace Birch.Game
             set => timerText = value;
         }
 
+        /// <summary>The pickup counter label, settable for runtime wiring and tests.</summary>
+        public Text CounterText
+        {
+            get => counterText;
+            set => counterText = value;
+        }
+
         /// <summary>True while a run is in progress.</summary>
         public bool IsRunning => running;
 
