@@ -57,6 +57,23 @@ namespace Birch.Game.Tests
         }
 
         [UnityTest]
+        public IEnumerator MenuIgnoresCollections()
+        {
+            var rig = BuildRig();
+            yield return null;
+
+            rig.Items[0].Collect();
+            yield return null;
+
+            Assert.IsFalse(rig.Items[0].Collected, "menu items must not be collectible");
+            Assert.IsTrue(rig.Items[0].gameObject.activeSelf, "menu items must stay in the scene");
+            Assert.AreEqual(GameState.Menu, rig.Manager.State, "menu collections must not end the run");
+
+            rig.Cleanup();
+            yield return null;
+        }
+
+        [UnityTest]
         public IEnumerator PauseFreezesTimeAndResumeRestoresIt()
         {
             var rig = BuildRig();
@@ -82,6 +99,41 @@ namespace Birch.Game.Tests
             yield return null;
         }
 
+        [UnityTest]
+        public IEnumerator StartGameScattersItemsToNewPositions()
+        {
+            var rig = BuildRig();
+            yield return null;
+
+            var before = new Vector3[rig.Items.Length];
+            for (int i = 0; i < before.Length; i++)
+            {
+                before[i] = rig.Items[i].transform.position;
+            }
+
+            rig.Manager.StartGame();
+            yield return null;
+
+            int moved = 0;
+            for (int i = 0; i < rig.Items.Length; i++)
+            {
+                Vector3 after = rig.Items[i].transform.position;
+                if (Vector3.Distance(before[i], after) > 0.01f)
+                {
+                    moved++;
+                }
+
+                Assert.LessOrEqual(Mathf.Abs(after.x), 14f, "scatter must stay inside the walls");
+                Assert.LessOrEqual(Mathf.Abs(after.z), 14f, "scatter must stay inside the walls");
+            }
+
+            Assert.Greater(moved, 0, "starting a run should scatter the items");
+
+            Time.timeScale = 1f;
+            rig.Cleanup();
+            yield return null;
+        }
+
         static Rig BuildRig()
         {
             var runGo = new GameObject("Run");
@@ -96,6 +148,8 @@ namespace Birch.Game.Tests
 
             var managerGo = new GameObject("GameManager");
             var manager = managerGo.AddComponent<GameManager>();
+            var placerGo = new GameObject("ItemPlacer");
+            manager.Placer = placerGo.AddComponent<ItemPlacer>();
             var menu = CreatePanel("MenuPanel", true);
             var pause = CreatePanel("PausePanel", false);
             var end = CreatePanel("EndPanel", false);
@@ -103,7 +157,7 @@ namespace Birch.Game.Tests
             manager.PausePanel = pause;
             manager.EndPanel = end;
 
-            return new Rig(managerGo, manager, runGo, run, items, menu, pause, end);
+            return new Rig(managerGo, manager, runGo, run, items, menu, pause, end, placerGo);
         }
 
         static GameObject CreatePanel(string name, bool active)
@@ -115,7 +169,7 @@ namespace Birch.Game.Tests
 
         sealed class Rig
         {
-            public Rig(GameObject managerGo, GameManager manager, GameObject runGo, RunController run, Collectible[] items, GameObject menu, GameObject pause, GameObject end)
+            public Rig(GameObject managerGo, GameManager manager, GameObject runGo, RunController run, Collectible[] items, GameObject menu, GameObject pause, GameObject end, GameObject placerGo)
             {
                 ManagerGo = managerGo;
                 Manager = manager;
@@ -125,6 +179,7 @@ namespace Birch.Game.Tests
                 Menu = menu;
                 Pause = pause;
                 End = end;
+                PlacerGo = placerGo;
             }
 
             public GameObject ManagerGo { get; }
@@ -135,6 +190,7 @@ namespace Birch.Game.Tests
             public GameObject Menu { get; }
             public GameObject Pause { get; }
             public GameObject End { get; }
+            public GameObject PlacerGo { get; }
 
             public void Cleanup()
             {
@@ -143,6 +199,7 @@ namespace Birch.Game.Tests
                 Object.Destroy(Menu);
                 Object.Destroy(Pause);
                 Object.Destroy(End);
+                Object.Destroy(PlacerGo);
                 foreach (var item in Items)
                 {
                     if (item != null)

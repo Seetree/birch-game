@@ -14,6 +14,7 @@ namespace Birch.Game
         [SerializeField] GameObject menuPanel;
         [SerializeField] GameObject pausePanel;
         [SerializeField] GameObject endPanel;
+        [SerializeField] ItemPlacer placer;
 
         GameStateMachine machine;
         RunController run;
@@ -42,6 +43,13 @@ namespace Birch.Game
         {
             get => endPanel;
             set => endPanel = value;
+        }
+
+        /// <summary>The item scatterer, settable for runtime wiring and tests.</summary>
+        public ItemPlacer Placer
+        {
+            get => placer;
+            set => placer = value;
         }
 
         void Awake()
@@ -123,6 +131,7 @@ namespace Birch.Game
         public void StartGame()
         {
             machine.Start();
+            placer?.RandomizePlacement();
             run?.StartRun();
         }
 
@@ -130,6 +139,7 @@ namespace Birch.Game
         public void RestartGame()
         {
             machine.Restart();
+            placer?.RandomizePlacement();
             run?.Restart();
         }
 

@@ -57,6 +57,7 @@ namespace Birch.Game.Tests
             var runGo = new GameObject("Run");
             var run = runGo.AddComponent<RunController>();
             var item = CreateItem("Item");
+            run.StartRun();
             yield return null;
 
             item.Collect();
