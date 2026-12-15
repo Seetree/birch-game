@@ -1,26 +1,54 @@
 # PickUp (Project Birch)
 
-A PC game built with Unity, featuring a cloud-connected leaderboard and a companion React web dashboard.
+![Unity](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2FSeetree%2Fbirch-game%2Fmain%2Fgame%2FProjectSettings%2FProjectVersion.txt&search=m_EditorVersion%3A%20%28.%2A%29&replace=%241&label=Unity&color=blue)
+![Release](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2FSeetree%2Fbirch-game%2Fmain%2FVERSION&search=%28.%2B%29&replace=v%241&label=release&color=green)
 
-## Project Overview
-* **Engine:** ![Unity Editor Version](https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2FSeetree%2Fbirch-game%2Fmain%2Fgame%2FProjectSettings%2FProjectVersion.txt&search=m_EditorVersion%3A%20%28.%2A%29&replace=%241&label=Unity&color=blue)
-* **Language:** C#
-* **Platform:** PC (Windows)
-* **Frontend Dashboard:** React + Vite
-* **Design Spec:** See [DESIGN.md](./DESIGN.md) for gameplay rules and leaderboard specs.
+A top-down item-collect run against the clock, built in Unity for PC. Completion
+times post to a cloud leaderboard with a companion React dashboard in the
+separate `birch-frontend` repo.
 
-## Core Gameplay
-Players spawn into custom map layouts, navigate environments, and collect randomly generated hidden items before the timer runs out. High scores and completion times are automatically synced to the global leaderboard.
+**Status:** v0.1.0, playable graybox prototype. Phases live in [ROADMAP.md](./ROADMAP.md).
 
-## Repository Structure
+## Running the prototype
+
+Prerequisites: [Unity Hub](https://unity.com/download) with editor 6000.7.0f1
+(the exact version is pinned in `game/ProjectSettings/ProjectVersion.txt`).
+
+1. Open the `game/` folder in Unity Hub. It is the Unity project root.
+2. In the Editor, open the Project window and double-click
+   `Assets/Scenes/PrototypeScene.unity`.
+3. Press Play. The run starts immediately: collect every cube before the
+   countdown reaches zero.
+
+### Controls
+
+| Input | Action |
+| --- | --- |
+| WASD or arrow keys | Move |
+| Mouse wheel | Zoom the camera |
+
+## Running the tests
+
+- In the Editor: Window > General > Test Runner, then run EditMode and PlayMode.
+- Headless with the Unity CLI on PATH: `unity test game --mode EditMode
+  --editor-version 6000.7.0f1` (swap the mode for PlayMode). The per-iteration
+  QA tasks are in [QA.md](./QA.md).
+
+## Repository structure
+
 ```text
-├── game/                # Unity project (open this folder in the Editor)
-│   ├── Assets/          # Scenes, settings, input actions, scripts
-│   ├── Packages/        # Unity package dependencies
-│   └── ProjectSettings/ # Engine configuration
-├── AGENTS.md            # Working rules for humans and agents
-├── DESIGN.md            # Game Design Document (GDD) & API specs
-├── LICENSE
-├── README.md            # Project landing page
-└── ROADMAP.md           # Plan of record
+├── game/                  # Unity project (open this folder in the Editor)
+│   ├── Assets/
+│   │   ├── Scenes/        # PrototypeScene.unity
+│   │   ├── Scripts/       # Gameplay code
+│   │   └── Tests/         # EditMode and PlayMode test suites
+│   ├── Packages/          # Unity package dependencies
+│   └── ProjectSettings/   # Engine configuration
+├── CHANGELOG.md           # Release notes
+├── DESIGN.md              # Gameplay rules and leaderboard spec
+├── QA.md                  # Per-iteration QA checklist
+├── ROADMAP.md             # Plan of record
+├── VERSION                # Version, single source of truth
+├── AGENTS.md              # Working rules for humans and agents
+└── README.md              # This file
 ```
