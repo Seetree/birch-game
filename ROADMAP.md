@@ -1,8 +1,9 @@
 # Roadmap
 
-The plan of record for the PickUp (Project Birch) game app. Numbered phases with
-deliverables and target releases, ordered by dependencies. This is a plan, not a
-promise: reorders need owner approval.
+The plan of record for the PickUp (Project Birch) game app. Releases are sequential
+milestones; the work inside a milestone runs as parallel workstreams so two agents
+can build without waiting on each other. This is a plan, not a promise: reorders
+and promotions need owner approval.
 
 Scope note: this roadmap covers the game app in this repo only. The web dashboard
 lives in the separate birch-frontend repo (owner: tonyjly). The only surface shared
@@ -15,12 +16,29 @@ VERSION file at the repo root as the single source of truth (Unity adaptation of
 the cross-repo Directory.Build.props policy). Each release tag gets a git tag, a
 CHANGELOG entry, and a GitHub Release once the first tag lands.
 
-## Phase 0: Foundations (setup)
+## How work is organized
+
+- **Milestones.** Phases map to releases (v0.1.0, v0.2.0, and so on). A release
+  ships when its workstreams land; releases stay in order.
+- **Workstreams.** Each open phase lists workstreams with an owner surface: the
+  files that stream may edit. Two agents work in parallel by taking different
+  streams; the owner surfaces keep pull requests mergeable.
+- **Parallel rules.** Branch off main, keep pull request file sets disjoint,
+  change the scene only through PrototypeSceneBuilder (the stream that changes
+  the builder commits the rebuilt scene), and stack pull requests only when the
+  maintainer orders the merges. The full rules live in AGENTS.md.
+- **Idea pool.** Major new scope is proposed as a GitHub Issue labeled `idea`,
+  triaged by the owner, and enters this roadmap as a workstream only when
+  promoted, typically after the current milestone completes. In-scope additions
+  that conflict with nothing may ship inline, including hooks and abstract seams;
+  anything release-visible or cross-cutting graduates to the pool instead.
+
+## Phase 0: Foundations (complete)
 
 No user-visible features, so no release tag.
 
-- Decide the top-down perspective: 2D sprites vs 3D low-angle view. Record the
-  choice in DESIGN.md, since it shapes every later phase.
+- Decide the top-down perspective: 2D sprites vs 3D low-angle view. Recorded in
+  DESIGN.md, since it shapes every later phase. Decided 2026-12-12: 3D low-angle.
 - Repo hygiene: untrack game/.vscode/ and game/game.slnx, add *.slnx to
   .gitignore, fix the README structure block (everything lives under game/),
   pin the Unity version string to the actual 6000.7.0f1.
@@ -34,7 +52,7 @@ No user-visible features, so no release tag.
 - Resolve existing issues: draft the #3 data-flow diagram, close or re-scope #4
   (the repo structure it describes already exists).
 
-## Phase 1: Core gameplay prototype (issue #5)
+## Phase 1: Core gameplay prototype (complete, v0.1.0)
 
 Goal: one graybox map where the core loop is playable end to end.
 
@@ -47,45 +65,59 @@ Goal: one graybox map where the core loop is playable end to end.
 
 Target release: v0.1.0, first playable prototype.
 
-## Phase 2: Full game loop and feel (issue #6)
+## Phase 2: Full game loop and feel (issue #6, target v0.2.0)
 
 Goal: a complete, replayable single-player loop with proper game state.
 
-- GameManager state machine: menu, playing, paused, win, lose. Pause menu on Esc
-  per DESIGN.md.
-- Randomized item placement per run and a clean restart flow.
-- Feedback pass: audio cues, simple VFX, and in-game UI (timer, collected count).
-- Difficulty tuning through playtests (timer length, item visibility).
-- Update DESIGN.md in the same PR as any gameplay rule change.
+- **2A Game state and flow (complete, #24).** GameManager state machine with
+  menu, playing, paused, win and lose states; Esc pause per DESIGN.md; clean
+  restart. Owner surface: GameManager.cs, GameStateMachine.cs.
+- **2B Placement and start fairness (complete, #25, #26).** Randomized item
+  placement with a clear spawn zone and minimum spacing; player movement locked
+  until a run starts so the menu cannot be used to pre-position. Owner surface:
+  ItemPlacer.cs, PlayerController.cs.
+- **2C Feedback pass (open).** Audio cues and simple VFX for pickup, win and
+  lose, hung off the existing RunController and PickupTracker events, plus HUD
+  and end-screen readability polish. Owner surface: new feedback scripts and the
+  HUD section of PrototypeSceneBuilder. Do not edit RunController or Collectible;
+  subscribe to their events instead.
+- **2D Difficulty tuning (open).** Timer length, item visibility and spacing,
+  fed by owner playtests. Owner surface: RunController and ItemPlacer serialized
+  constants, plus tuning notes in DESIGN.md.
 
 Target release: v0.2.0, complete single-player loop.
 
-## Phase 3: Leaderboard integration
+## Phase 3: Leaderboard integration (target v0.3.0)
 
 Goal: scores submitted to and readable from the cloud leaderboard.
 
-- API contract with birch-frontend: POST the score payload defined in DESIGN.md,
-  GET top scores. Document endpoints, auth model, and offline behavior in
-  DESIGN.md so tonyjly can build the dashboard against it.
-- Adapter layer in the game: an ILeaderboardService interface with a mock
-  implementation for offline and dev play, and an HTTP implementation behind it.
-- Key handling: leaderboard and API keys via environment variables, never in the
-  repo (per repo rules).
-- Tests against the mocked service.
+- **3A Contract finalization (open).** Endpoints, auth model and offline behavior
+  for the DESIGN.md payload, plus the owner-confirmed score-rule wording: a win
+  submits completion time, lower is better; a loss submits nothing. Owner
+  surface: DESIGN.md sections 1 and 3.
+- **3B Game-side client (open).** ILeaderboardService with a mock implementation
+  for offline and dev play and an HTTP implementation behind it; tests against
+  the mock. Owner surface: new Services scripts plus a single wiring hook in
+  GameManager.
+- **3C Dashboard (open, birch-frontend repo).** Built by the companion-repo
+  agent against the finalized contract; outside this repo.
 
 Target release: v0.3.0, live score submission working end to end.
 
-## Phase 4: Release candidate
+## Phase 4: Release candidate (target v1.0.0)
 
 Goal: a shippable Windows build, coordinated with the dashboard launch.
 
-- Windows build pipeline: manual build script first, GitHub Actions build only if
-  the Phase 0 CI decision says yes.
-- Content pass: replace graybox art with final assets (binaries go through LFS).
-- Performance and stability pass on the target PC platform.
-- Coordinate v1.0.0 with the birch-frontend dashboard going live.
-
-Target release: v1.0.0, first public release.
+- **4A Build pipeline (open).** Windows build script first; GitHub Actions build
+  only if the Phase 0 CI decision says yes. Owner surface: build scripts and
+  CI config.
+- **4B Content pass (open).** Replace graybox art with final assets; binaries go
+  through LFS. Owner surface: asset folders and the scene builder's material
+  references.
+- **4C Performance and stability pass (open).** Target PC platform. Owner
+  surface: player and camera scripts.
+- **4D Launch coordination (open).** Coordinate v1.0.0 with the birch-frontend
+  dashboard going live.
 
 ## Not planned at this time
 
@@ -93,3 +125,9 @@ Carried from DESIGN.md: local multiplayer and co-op, mobile touch controls,
 and character customization are not planned at this time, but possible to
 revisit later as experimental features. This project is a learning vehicle
 first; AAA-scope features are explicitly not the goal.
+
+## Idea pool
+
+The pool lives in GitHub Issues labeled `idea`; nothing is listed here until it
+is promoted. A promoted idea becomes a workstream in the next planning edit,
+with its issue closed and linked back to the workstream.

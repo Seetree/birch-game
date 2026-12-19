@@ -43,3 +43,20 @@ lives in a separate repo, birch-frontend. This repo is the game app only.
 - Open a pull request into `main`; the maintainer merges. Label each PR with one
   type (bug, enhancement, documentation) and one area (gameplay, unity, docs).
 - `notes/` holds personal working notes and is gitignored. Never commit it.
+
+## Parallel work
+
+- Phases are release milestones; the work inside a phase runs as parallel
+  workstreams listed in ROADMAP.md, each with an owner surface. Take a
+  workstream that does not overlap an open one.
+- Keep pull request file sets disjoint. Scene changes go through
+  PrototypeSceneBuilder only; the stream that changes the builder commits the
+  rebuilt scene.
+- Stacked pull requests are allowed; the maintainer orders the merges.
+- Major new scope goes to the idea pool: open a GitHub Issue labeled `idea`.
+  Never propose roadmap scope via pull request or direct ROADMAP edit. The
+  maintainer triages and promotes.
+- In-scope additions may ship without prior approval when they touch no other
+  workstream's files and change no documented rule, including hooks and
+  abstract seams. Anything release-visible or cross-cutting goes to the idea
+  pool. New Unity packages still need maintainer ask.
