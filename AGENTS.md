@@ -60,3 +60,20 @@ lives in a separate repo, birch-frontend. This repo is the game app only.
   workstream's files and change no documented rule, including hooks and
   abstract seams. Anything release-visible or cross-cutting goes to the idea
   pool. New Unity packages still need maintainer ask.
+- Work follows dependencies, not phase boundaries. A stream starts when its
+  contract or seam dependency has merged, even while an earlier phase still has
+  open streams. Release tags stay phase-gated: the maintainer cuts the version
+  after the phase's last stream merges and a QA pass runs.
+- Never take over an in-progress stream. Ownership transfers only by explicit
+  handoff: the current agent posts status on the stream's issue or PR and the
+  maintainer reassigns. When idle, take QA passes, new test coverage for merged
+  work, or idea-pool issues instead.
+- Every merged pull request must leave main shippable: no half-wired features,
+  no dead code behind unused flags.
+- Prefer event-subscriber components over edits to hub scripts such as
+  GameManager or RunController; hub edits stay additive. Scene commits
+  serialize by merge order; whoever merges second rebases.
+- Claim your stream: one active branch per stream, check remote branches before
+  starting, and update the stream's status line in ROADMAP in the pull request
+  that completes it.
+- Docs edits stay inside the section the workstream owns.

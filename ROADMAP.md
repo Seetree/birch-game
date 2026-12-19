@@ -32,6 +32,11 @@ CHANGELOG entry, and a GitHub Release once the first tag lands.
   promoted, typically after the current milestone completes. In-scope additions
   that conflict with nothing may ship inline, including hooks and abstract seams;
   anything release-visible or cross-cutting graduates to the pool instead.
+- **Dependency over phase.** A stream starts when its contract or seam merges,
+  not when its phase completes. The release tag still waits for the phase's
+  last stream plus a QA pass, cut by the owner.
+- **Handoff.** No unilateral takeover of an in-progress stream. Stalled work is
+  handed off by issue or PR comment and reassigned by the owner.
 
 ## Phase 0: Foundations (complete)
 
