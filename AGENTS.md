@@ -77,3 +77,10 @@ lives in a separate repo, birch-frontend. This repo is the game app only.
   starting, and update the stream's status line in ROADMAP in the pull request
   that completes it.
 - Docs edits stay inside the section the workstream owns.
+- When running Unity in parallel on one machine, give each stream its own git
+  worktree: a separate checkout folder with its own branch, Unity Library
+  cache, and Temp lock, so editors and test runs never collide.
+- Each workstream has a linked GitHub Issue as its working thread: acceptance
+  criteria, dependencies, and the decision log. ROADMAP.md stays the board;
+  status flips only in the pull request that completes the stream, and the
+  issue closes on merge.

@@ -22,7 +22,10 @@ CHANGELOG entry, and a GitHub Release once the first tag lands.
   ships when its workstreams land; releases stay in order.
 - **Workstreams.** Each open phase lists workstreams with an owner surface: the
   files that stream may edit. Two agents work in parallel by taking different
-  streams; the owner surfaces keep pull requests mergeable.
+  streams; the owner surfaces keep pull requests mergeable. Each workstream
+  links a GitHub Issue holding acceptance criteria, dependencies, and the
+  decision log; ROADMAP.md stays the board and status flips only in the
+  completing pull request.
 - **Parallel rules.** Branch off main, keep pull request file sets disjoint,
   change the scene only through PrototypeSceneBuilder (the stream that changes
   the builder commits the rebuilt scene), and stack pull requests only when the
