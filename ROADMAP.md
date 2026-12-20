@@ -84,14 +84,14 @@ Goal: a complete, replayable single-player loop with proper game state.
   placement with a clear spawn zone and minimum spacing; player movement locked
   until a run starts so the menu cannot be used to pre-position. Owner surface:
   ItemPlacer.cs, PlayerController.cs.
-- **2C Feedback pass (open).** Audio cues and simple VFX for pickup, win and
-  lose, hung off the existing RunController and PickupTracker events, plus HUD
-  and end-screen readability polish. Owner surface: new feedback scripts and the
-  HUD section of PrototypeSceneBuilder. Do not edit RunController or Collectible;
-  subscribe to their events instead.
-- **2D Difficulty tuning (open).** Timer length, item visibility and spacing,
-  fed by owner playtests. Owner surface: RunController and ItemPlacer serialized
-  constants, plus tuning notes in DESIGN.md.
+- **2C Feedback pass (open, issue #29).** Audio cues and simple VFX for
+  pickup, win and lose, hung off the existing RunController and PickupTracker
+  events, plus HUD and end-screen readability polish. Owner surface: new
+  feedback scripts and the HUD section of PrototypeSceneBuilder. Do not edit
+  RunController or Collectible; subscribe to their events instead.
+- **2D Difficulty tuning (open, issue #30).** Timer length, item visibility
+  and spacing, fed by owner playtests. Owner surface: RunController and
+  ItemPlacer serialized constants, plus tuning notes in DESIGN.md.
 
 Target release: v0.2.0, complete single-player loop.
 
@@ -99,14 +99,14 @@ Target release: v0.2.0, complete single-player loop.
 
 Goal: scores submitted to and readable from the cloud leaderboard.
 
-- **3A Contract finalization (open).** Endpoints, auth model and offline behavior
-  for the DESIGN.md payload, plus the owner-confirmed score-rule wording: a win
-  submits completion time, lower is better; a loss submits nothing. Owner
-  surface: DESIGN.md sections 1 and 3.
-- **3B Game-side client (open).** ILeaderboardService with a mock implementation
-  for offline and dev play and an HTTP implementation behind it; tests against
-  the mock. Owner surface: new Services scripts plus a single wiring hook in
-  GameManager.
+- **3A Contract finalization (open, issue #31).** Endpoints, auth model and
+  offline behavior for the DESIGN.md payload, plus the owner-confirmed
+  score-rule wording: a win submits completion time, lower is better; a loss
+  submits nothing. Owner surface: DESIGN.md sections 1 and 3.
+- **3B Game-side client (open, issue #32).** ILeaderboardService with a mock
+  implementation for offline and dev play and an HTTP implementation behind it;
+  tests against the mock. Owner surface: new Services scripts plus a single
+  wiring hook in GameManager.
 - **3C Dashboard (open, birch-frontend repo).** Built by the companion-repo
   agent against the finalized contract; outside this repo.
 
