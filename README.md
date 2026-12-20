@@ -9,6 +9,13 @@ separate `birch-frontend` repo.
 
 **Status:** v0.1.0, playable graybox prototype. Phases live in [ROADMAP.md](./ROADMAP.md).
 
+## System requirements
+
+Windows 11 64-bit, a quad-core class CPU, a DirectX 11 GPU with 2 GB VRAM or
+more (GTX 1050 Ti / RX 560 class or newer), 8 GB RAM, and about 2 GB free
+disk. Target is 1080p at 60 fps. Full spec in [DESIGN.md](./DESIGN.md),
+section 2.
+
 ## Running the prototype
 
 Prerequisites: [Unity Hub](https://unity.com/download) with editor 6000.7.0f1

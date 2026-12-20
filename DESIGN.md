@@ -14,7 +14,16 @@
 * **Perspective:** 3D low-angle top-down view (owner decision, 2026-12-12)
 
 ## 2. Controls & Platform Target
-* **Target Platform:** PC (Windows)
+* **Target Platform:** PC (Windows 11 64-bit)
+* **Minimum system requirements** (owner decision, 2026-12-20):
+  * OS: Windows 11 64-bit
+  * CPU: quad-core class, Ryzen 5 / Core i5 generation or newer
+  * GPU: DirectX 11 class with 2 GB VRAM or more (roughly GTX 1050 Ti /
+    RX 560 or newer)
+  * RAM: 8 GB
+  * Disk: about 2 GB free
+  * Performance target: 1080p at 60 fps on minimum spec; feedback, VFX, and
+    tuning budgets are set against it
 * **Input Bindings:**
   * `WASD` / Arrow Keys: Player Movement
   * `Spacebar`: Action / Jump
